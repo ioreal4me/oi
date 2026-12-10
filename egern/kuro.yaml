@@ -1,0 +1,37 @@
+name: 库街区
+description: 过滤库街区广告
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/kuro.png
+dns: {}
+rewrites:
+- match: (?i)^https://api\.kurobbs\.com/config/getOpenScreen$
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+- match: (?i)^https://api\.kurobbs\.com/config/index/windows$
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+- match: (?i)^https://api\.kurobbs\.com/config/search/getSearchConfig\?
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+- match: (?i)^https://api\.kurobbs\.com/forum/app/topic/hotlist\?
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+mitm:
+  hostnames:
+    includes:
+    - api.kurobbs.com

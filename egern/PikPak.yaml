@@ -1,0 +1,108 @@
+name: PikPak
+description: PikPak域名规则，支持独立编辑代理策略
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/pikpak.png
+
+# 独立策略参数
+compat_arguments:
+  PIKPAK_POLICY: "Proxy"
+
+compat_arguments_desc: |
+  PikPak 流量策略：
+  PIKPAK_POLICY：设置 PikPak 所有域名的匹配策略。
+  默认 Proxy，可修改为 DIRECT 或其他已存在的策略组名称。
+
+rules:
+  # Domain
+  - domain:
+      match: "o4504926511693824.ingest.sentry.io"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  # Domain Keyword
+  - domain_keyword:
+      match: "mypikpak"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  # Domain Suffix
+  - domain_suffix:
+      match: "api-drive.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "config.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "dlandroid.rcv.sandai.net"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "hub5idx.v6.shub.sandai.net"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "hub5pn.wap.sandai.net"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "hub5pnc.sandai.net"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "hub5pr.v6.phub.sandai.net"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "hubciddata.sandai.net"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "mypikpak.net"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "pickpackapp.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "pikpak.io"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "pikpak.me"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "pikpakdrive.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "static.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "user.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "vod0049-aliyun18-vip-lixian.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "vod0050-aliyun18-vip-lixian.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "vod0051-aliyun18-vip-lixian.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "vod0393-aliyun18-vip-lixian.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"
+
+  - domain_suffix:
+      match: "vod0395-aliyun18-vip-lixian.mypikpak.com"
+      policy: "{{{PIKPAK_POLICY}}}"

@@ -1,0 +1,61 @@
+name: 京东
+description: 移除开屏广告、内嵌京东比价(点击商品详情页，首次需要获取慢慢买ck)
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/jd.png
+
+rules:
+  - and:
+      match:
+        - domain:
+            match: quic-api.m.jd.com
+        - protocol:
+            match: quic
+      policy: REJECT
+  - and:
+      match:
+        - domain:
+            match: quic-api.m.jd.com
+        - protocol:
+            match: udp
+      policy: REJECT
+  - domain:
+      match: jpushsc.m.jd.com
+      policy: REJECT
+  - domain:
+      match: jpushjd.m.jd.com
+      policy: REJECT
+  - domain:
+      match: cloudpush.jd.com
+      policy: REJECT
+
+url_rewrites:
+  - match: '^https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=queryPagePopWindow(?:&[^#]*)?$'
+    location: http://reject-dict/
+  - match: '^https?://[^/]+\.360buyimg\.com/mobilecms/s1\d{3}x2\d{3}_jfs/'
+    location: http://reject/
+  - match: '^https?://[^/]*360buyimg\.com/material-video/'
+    location: http://reject/
+
+body_rewrites:
+  - response_jq:
+      match: '^https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=start(?:&[^#]*)?$'
+      filter: '.images = [] | .showTimesDaily = 0 | .showtimes = 0 | .showTimes = 0 | .start_isshow = 0 | .startIsshow = 0 | .showcondition = 0 | .verCtrSwitch = 0 | .verCtrAllSwitch = 0 | .saoasaoSwitch = 0 | .ver14CloseSwitch = 1 | .launchVideos = [] | .LaunchVideos = [] | .isNewCarousel = 0 | .TNStart = 0 | del(.startADImage) | del(.startCardImage) | del(.tnNode) | del(.tnUrl) | del(.tnId) | del(.tnMd5)'
+
+scriptings:
+  - http_request:
+      name: 京东比价_慢慢买ck抓取
+      match: '^https://apapia-sqk-weblogic\.manmanbuy\.com/baoliao/center/menu$'
+      script_url: 'https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/jd_price_ck.js'
+      body_required: true
+  - http_response:
+      name: 京东比价_历史价格
+      match: '^https://in\.m\.jd\.com/product/graphext/\d+\.html'
+      script_url: 'https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/jd_price.js'
+      body_required: true
+      timeout: 30
+
+mitm:
+  hostnames:
+    - api.m.jd.com
+    - in.m.jd.com
+    - apapia-sqk-weblogic.manmanbuy.com
+    - "*.360buyimg.com"

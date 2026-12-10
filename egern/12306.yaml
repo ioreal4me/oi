@@ -1,0 +1,15 @@
+name: '12306'
+description: 过滤 12306 广告
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/12306.png
+dns: {}
+scriptings:
+- http_request:
+    name: '12306'
+    match: ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList
+    script_url: https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/12306.js
+    timeout: 60
+    body_required: true
+mitm:
+  hostnames:
+    includes:
+    - ad.12306.cn

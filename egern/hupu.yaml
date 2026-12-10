@@ -1,0 +1,86 @@
+name: 虎扑
+description: 过滤虎扑广告
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/hupu.png
+dns: {}
+rules:
+- domain_suffix:
+    match: goblin.hupu.com
+    policy: DIRECT
+rewrites:
+- match: (?i)^https?://goblin\.hupu\.com/\d+/[\d.]+/interfaceAd/getOther/
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{"ad_code":-41,"show_type":0,"ads":[]}'
+- match: (?i)^https://fairy\.mobileapi\.hupu\.com/gallery/getmod2
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+- match: (?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/search/v2/hintkeylist
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+- match: (?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/users/browse/topics
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+- match: (?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/tag/v1/heatTag
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+- match: (?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsrankapi/bff/v1/rating/list
+  actions:
+  - respond:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: '{}'
+body_rewrites:
+  # ciallo~
+  - response_jq:
+      match: '(?i)^https://goblin\.hupu\.com/\d/\d\.\d\.\d+/interfaceAd/getOther'
+      filter: '.ad_code = -41 | .ads = [] | if has("interval") then .interval = 0 else . end'
+  - response_jq:
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/user/v1/more'
+      filter: 'del(.result.inviteInfo) | del(.result.vipInfo)'
+  - response_jq:
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/buffer/hotList'
+      filter: '.result.topBanner = []'
+  - response_jq:
+      match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/topics/\d'
+      filter: '.data.topicResources = []'
+  - response_jq:
+      match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/topics/topicSquareDetail'
+      filter: '.data.list |= map(select(.cate_id != -99))'
+  - response_jq:
+      match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/lego/data'
+      filter: '.data.cards |= map(select(.code != "multiIcon"))'
+  - response_jq:
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplbffapi/device/v1/nav/content'
+      filter: '.result.components |= map(select(.order != 5))'
+  - response_jq:
+      match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/tab/cardModule'
+      filter: '.data = {}'
+mitm:
+  hostnames:
+    includes:
+    - games.mobileapi.hupu.com
+    - fairy.mobileapi.hupu.com
+    - bbs.mobileapi.hupu.com
+    - goblin.hupu.com
+    - match-api.hupu.com
+    - '*.hupu.com'

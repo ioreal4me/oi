@@ -1,0 +1,80 @@
+name: 淘宝
+description: 过滤淘宝广告
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/taobao.png
+dns: {}
+rules:
+  - and:
+      match:
+        - url_regex:
+            match: '^http://.+/amdc/mobileDispatch'
+        - user_agent:
+            match: '%E6%B7%98%E5%AE%9D*'
+      policy: REJECT
+  - domain:
+      match: adashx.m.taobao.com
+      policy: REJECT
+  - domain:
+      match: ossgw.alicdn.com
+      policy: REJECT
+  - domain:
+      match: ems.youku.com
+      policy: REJECT
+  - domain:
+      match: hudong.alicdn.com
+      policy: REJECT
+  - domain:
+      match: h-adashx.ut.taobao.com
+      policy: REJECT
+  - domain:
+      match: ut.taobao.com
+      policy: REJECT
+
+url_rewrites:
+  
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.taobao\.shot\.resources\.load/'
+    location: http://reject-dict/
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.alibaba\.advertisementservice\.getadv'
+    location: http://reject-dict/
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.alimama\.etao\.config\.query/.+?etao_advertise'
+    location: http://reject-dict/
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.etao\.noah\.query/.+tao_splash'
+    location: http://reject-dict/
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.o2o\.ad\.gateway\.get'
+    location: http://reject-dict/
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.taobao\.idle\.home\.welcome'
+    location: http://reject-dict/
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.taobao\.idlecommerce\.splash\.ads'
+    location: http://reject-dict/
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.alimusic\.common\.mobileservice\.startinit'
+    location: http://reject-dict/
+  - match: '^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopadvertiseapi\.queryadvertise'
+    location: http://reject-dict/
+  - match: '^https://guide-acs\.m\.taobao\.com/gw/mtop\.cainiao\.adx\.flyad\.getad'
+    location: http://reject-dict/
+  - match: '^https://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.wireless\.home\.splash\.awesome\.get'
+    location: http://reject-dict/
+  - match: '^https://heic\.alicdn\.com/imgextra/i\d/[A-Za-z0-9_!]+-\d+-tps-\d+-\d+\.png_\d+x\d+q\d+\.jpg_\.heic$'
+    location: http://reject-dict/
+  - match: '^https://heic\.alicdn\.com/imgextra/i\d/[A-Za-z0-9_!]+-\d+-tps-\d+-\d+\.jpg_\d+x\d+q\d+\.jpg_\.heic$'
+    location: http://reject-dict/
+  - match: '^https://heic\.alicdn\.com/imgextra/i\d/\d*/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0'
+    location: http://reject-dict/
+  - match: '^https?://gw\.alicdn\.com/imgextra/i\d+/[^/]+_!!\d+-\d+-tps-(720-1280|1080-1920|1125-1602|1242-2208)\.(jpg|png|jpeg)_[^/]+\.webp'
+    location: http://reject-dict/
+
+body_rewrites:
+  
+  - response_jq:
+      match: '^https://poplayer\.template\.alibaba\.com/'
+      filter: '.res.images = [] | .res.videos = [] | .enable = false | .mainRes.images = []'
+  - response_jq:
+      match: '^https://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.cloudvideo\.video\.query'
+      filter: '.data.duration = "0" | .data.resources = [] | .data.caches = []'
+
+mitm:
+  hostnames:
+    - acs.m.taobao.com
+    - guide-acs.m.taobao.com
+    - heic.alicdn.com
+    - gw.alicdn.com
+    - poplayer.template.alibaba.com
